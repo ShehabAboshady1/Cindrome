@@ -124,6 +124,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // Log Modal
+
   const logModal = document.getElementById("logModal");
   const openLogBtn = document.getElementById("openLogModal");
   const navLogBtn = document.getElementById("navLogBtn");
@@ -430,6 +432,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   });
+
+  // Create & Edit List Modal
 
   const listModal = document.getElementById("createListModal");
   const openListBtn = document.getElementById("openCreateListBtn");
@@ -750,6 +754,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Search Modal
+
   document.addEventListener("click", (e) => {
     document
       .querySelectorAll(".css-dropdown, .g-css-dropdown")
@@ -857,11 +863,14 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
       }
 
-      searchTimer = setTimeout(() => runGlobalSearch(val), 250);
+      searchTimer = setTimeout(() => runGlobalSearch(val), 150);
     });
   }
+  let activeSearchId = 0;
 
   async function runGlobalSearch(q) {
+    const reqId = ++activeSearchId;
+
     if (statusEl) {
       statusEl.style.display = "block";
       statusEl.textContent = "Searching...";
@@ -872,9 +881,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const res = await fetch(
         `/api/search?q=${encodeURIComponent(q)}&type=${filters.type}`,
       );
-      rawResults = await res.json();
+      const data = await res.json();
+      if (reqId !== activeSearchId) return;
+
+      rawResults = data;
       renderSearchGrid();
     } catch (err) {
+      if (reqId !== activeSearchId) return;
       if (statusEl) {
         statusEl.style.display = "block";
         statusEl.textContent = "An error occurred while fetching results.";

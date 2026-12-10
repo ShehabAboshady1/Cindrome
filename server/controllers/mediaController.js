@@ -177,7 +177,7 @@ export const renderAnime = async (req, res) => {
         params: {
           ...baseParams,
           with_genres: "16",
-          with_keywords: "6075",
+          with_keywords: "6075", //sports
           sort_by: "popularity.desc",
           "vote_count.gte": 50,
         },
@@ -200,16 +200,15 @@ export const renderAnime = async (req, res) => {
       }),
     ]);
 
-    const items = trendingRes.data.results || [];
+    const items = topRes.data.results || [];
     const picked =
       items.find(
         (item) =>
           item.backdrop_path &&
-          item.vote_count >= 200 &&
-          item.vote_average >= 7.0,
-      ) ||
-      items.find((item) => item.backdrop_path && item.vote_count >= 100) ||
-      items[0];
+          item.vote_count >= 1500 &&
+          item.vote_average >= 8.4 &&
+          !(item.genre_ids || []).includes(10762),
+      ) || items[0];
 
     let heroAnime = null;
     if (picked) {
@@ -735,12 +734,8 @@ async function searchPrefixItems(rawQuery, apiKey) {
   }
 
   const queries = [trimmed];
-  if (clean.length === 2) {
-    for (const ch of ["a", "e", "i", "l", "o", "r", "s", "u"]) {
-      queries.push(`${trimmed}${ch}`);
-    }
-  } else if (clean.length === 1) {
-    for (const ch of ["a", "e", "i", "o", "u", "r", "t", "h"]) {
+  if (clean.length === 3) {
+    for (const ch of ["a", "e", "i", "o", "u"]) {
       queries.push(`${trimmed}${ch}`);
     }
   }
@@ -769,6 +764,34 @@ async function searchPrefixItems(rawQuery, apiKey) {
     );
   }
 
+  if (clean.length <= 3) {
+    for (const p of [1, 2, 3]) {
+      requests.push(
+        axios
+          .get("https://api.themoviedb.org/3/discover/movie", {
+            params: { api_key: apiKey, sort_by: "vote_count.desc", page: p },
+          })
+          .then((r) =>
+            (r.data?.results || []).map((it) => ({
+              ...it,
+              media_type: "movie",
+            })),
+          )
+          .catch(() => []),
+      );
+      requests.push(
+        axios
+          .get("https://api.themoviedb.org/3/discover/tv", {
+            params: { api_key: apiKey, sort_by: "vote_count.desc", page: p },
+          })
+          .then((r) =>
+            (r.data?.results || []).map((it) => ({ ...it, media_type: "tv" })),
+          )
+          .catch(() => []),
+      );
+    }
+  }
+
   const [dbRes, ...batches] = await Promise.all([
     db
       .query(
@@ -792,6 +815,7 @@ async function searchPrefixItems(rawQuery, apiKey) {
 
       const title = (item.title || item.name || "").trim().toLowerCase();
       if (!title.startsWith(clean)) continue;
+      if (!item.poster_path && (item.vote_count || 0) < 5) continue;
 
       seen.add(key);
       matched.push(item);
@@ -831,9 +855,9 @@ async function searchPrefixItems(rawQuery, apiKey) {
 
   matched.sort((a, b) => {
     const scoreA =
-      (a.popularity || 0) + Math.log10((a.vote_count || 0) + 1) * 25;
+      (a.popularity || 0) * 0.4 + Math.log10((a.vote_count || 0) + 1) * 40;
     const scoreB =
-      (b.popularity || 0) + Math.log10((b.vote_count || 0) + 1) * 25;
+      (b.popularity || 0) * 0.4 + Math.log10((b.vote_count || 0) + 1) * 40;
     return scoreB - scoreA;
   });
 

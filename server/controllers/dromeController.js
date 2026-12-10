@@ -279,8 +279,8 @@ export const processChat = async (req, res) => {
     }
 
     const isPre1980 = Boolean(
-      (intent.minYear !== null && intent.minYear < 1980) ||
-      (intent.maxYear !== null && intent.maxYear < 1980),
+    (intent.minYear !== null && intent.minYear < 1980) ||
+    (intent.maxYear !== null && intent.maxYear < 1980),
     );
     const isArabicQuery = Boolean(
       intent.detectedLanguage === "ar" ||

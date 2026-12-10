@@ -14,7 +14,7 @@
 }
 
 body {
-  background-color: var(--maincolor);
+  background-color: var(--dark-bg);
   color: var(--text-cream);
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }

@@ -754,9 +754,9 @@ export const scoreAndRank = (
       const userKwsRaw = profileStats?.keywords || {};
 
       const userKws = {};
-      for (const [k, v] of Object.entries(userKwsRaw)) {
-        if (k && v !== undefined) {
-          userKws[k.toLowerCase().trim()] = v;
+      for (const [keywordName, userRating] of Object.entries(userKwsRaw)) {
+        if (keywordName && userRating !== undefined) {
+          userKws[keywordName.toLowerCase().trim()] = userRating;
         }
       }
 

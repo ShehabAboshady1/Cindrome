@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const reviewInput = document.getElementById("reviewText");
     if (reviewInput) reviewInput.value = "";
 
-    const labels = ["Season 1", "All Episodes"];
+    const labels = ["All Seasons", "All Episodes"];
     document
       .querySelectorAll("#logModal .dropdown-selected span:first-child")
       .forEach((span, idx) => {

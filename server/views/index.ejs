@@ -8,7 +8,6 @@
     <link rel="icon" type="image/png" href="assets/logos/cindrome-logo.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-    <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/navbar.css">
     <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/cards.css">
@@ -16,6 +15,7 @@
     <link rel="stylesheet" href="css/carousel.css">
     <link rel="stylesheet" href="css/list.css">
     <link rel="stylesheet" href="css/modals.css">
+    <link rel="stylesheet" href="css/main.css">
 </head>
 
 <body class="<%= locals.user ? 'logged-in' : 'logged-out' %>">
@@ -329,7 +329,7 @@
                                     <div>
                                         <span class="user-badge">By <a href="/profile/<%= list.author %>"
                                                 style="color: inherit; text-decoration: none;">@<%= list.author %>
-                                                    </a></span>
+                                            </a></span>
                                         <span class="list-items-count">• <%= list.itemscount || list.itemsCount || 0 %>
                                                 Titles</span>
                                     </div>

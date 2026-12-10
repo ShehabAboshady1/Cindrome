@@ -34,7 +34,7 @@
             <% if (Object.keys(groupedLogs).length> 0) { %>
                 <% for (const [monthYear, logs] of Object.entries(groupedLogs)) { %>
                     <div class="diary-month-divider">
-                        <%= monthYear %>
+                        <%= monthYear.replace(/([a-zA-Z])(\d)/, '$1 $2' ) %>
                     </div>
 
                     <% logs.forEach(entry=> { %>

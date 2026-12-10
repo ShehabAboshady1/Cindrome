@@ -186,17 +186,6 @@ body {
   border-color: rgba(9, 158, 158, 0.3);
 }
 
-.hero-watchlist-btn.added .added-content .fa-minus {
-  display: none;
-}
-
-.hero-watchlist-btn.added .added-content::before {
-  font-family: "Font Awesome 6 Free";
-  font-weight: 900;
-  content: "\f00c";
-  margin-right: 6px;
-}
-
 /* Icon Action Buttons */
 .btn-icon-only {
   background: rgba(255, 255, 255, 0.06);

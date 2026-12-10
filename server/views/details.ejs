@@ -109,7 +109,7 @@
                     <h3 class="section-title">Episodes</h3>
 
                     <div class="seasons-sub-nav">
-                        <% for (let i=1; i <=Math.min(media.seasonsCount, 10); i++) { %>
+                        <% for (let i=1; i <=Math.min(media.seasonsCount, 30); i++) { %>
                             <button type="button" class="season-btn <%= i === 1 ? 'active' : '' %>"
                                 data-season="<%= i %>">Season <%= i %></button>
                             <% } %>
