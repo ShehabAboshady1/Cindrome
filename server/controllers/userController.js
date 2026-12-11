@@ -332,7 +332,7 @@ export const renderProfile = async (req, res, next) => {
 
     const favoriteMedia = (
       await db.query(
-        `SELECT f.tmdb_id, f.media_type, m.title, m.poster_path, m.run_time, m.total_episodes, m.total_seasons FROM liked_media f JOIN media_cache m ON f.tmdb_id = m.tmdb_id AND f.media_type = m.media_type WHERE f.user_id = $1 ORDER BY f.liked_at DESC`,
+        `SELECT f.tmdb_id, f.media_type, m.title, m.poster_path, m.run_time, m.total_episodes, m.total_seasons, m.is_anime FROM liked_media f JOIN media_cache m ON f.tmdb_id = m.tmdb_id AND f.media_type = m.media_type WHERE f.user_id = $1 ORDER BY f.liked_at DESC`,
         [profileUser.id],
       )
     ).rows;

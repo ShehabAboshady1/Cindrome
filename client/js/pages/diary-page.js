@@ -1,21 +1,4 @@
 document.addEventListener("DOMContentLoaded", () => {
-  document
-    .querySelectorAll(".diary-filter-section .dropdown-item")
-    .forEach((item) => {
-      item.addEventListener("click", function () {
-        const dd = this.closest("details");
-        const label = dd.querySelector(".dropdown-selected span:first-child");
-        label.textContent = this.textContent;
-        dd.removeAttribute("open");
-      });
-    });
-
-  document.addEventListener("click", (e) => {
-    document.querySelectorAll(".diary-filter-section details").forEach((dd) => {
-      if (!dd.contains(e.target)) dd.removeAttribute("open");
-    });
-  });
-
   const delBtns = document.querySelectorAll(".delete-btn");
   const confirmModal = document.getElementById("deleteConfirmModal");
   const cancelDelBtn = document.getElementById("cancelDeleteBtn");
@@ -179,6 +162,15 @@ document.addEventListener("DOMContentLoaded", () => {
             )
               .then((res) => res.json())
               .then(async (data) => {
+                const isAnime =
+                  Array.isArray(data.genres) &&
+                  data.genres.some((g) => g.id === 16) &&
+                  Array.isArray(data.origin_country) &&
+                  data.origin_country.includes("JP");
+
+                if (isAnime && modalBadge) {
+                  modalBadge.textContent = "ANIME";
+                }
                 const seasons = data.number_of_seasons || 1;
                 const seasonList = document.getElementById("logSeasonList");
 

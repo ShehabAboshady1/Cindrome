@@ -150,8 +150,8 @@
                                         <div class="card-overlay">
                                             <div class="card-top-row">
                                                 <span class="type-badge">
-                                                    <%= item.media_type==='tv' ? 'SERIES' :
-                                                        item.media_type.toUpperCase() %>
+                                                    <%= item.is_anime ? 'ANIME' : (item.media_type==='tv' ? 'SERIES' :
+                                                        item.media_type.toUpperCase()) %>
                                                 </span>
                                             </div>
 
@@ -324,7 +324,7 @@
                                                         </a>
                                                         <a href="/profile/<%= profileUser.username %>"
                                                             class="review-author-username">@<%= profileUser.username %>
-                                                                </a>
+                                                        </a>
                                                     </div>
                                                 </div>
                                             </div>
@@ -450,7 +450,7 @@
                                                     <span class="user-badge">By <a
                                                             href="/profile/<%= profileUser.username %>"
                                                             class="author-profile-link">@<%= profileUser.username %>
-                                                                </a></span>
+                                                        </a></span>
                                                     <span class="list-items-count">• <%= list.total_items %>
                                                             Items</span>
                                                 </div>

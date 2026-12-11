@@ -949,6 +949,7 @@ body.is-private.profile-page-other .profile-private-overlay {
 
 .user-badge .author-profile-link {
   color: var(--accent-teal);
+  text-decoration: none;
 }
 
 .lists-track {

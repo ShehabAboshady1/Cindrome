@@ -300,15 +300,6 @@ function initProfileListModal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  const params = new URLSearchParams(window.location.search);
-
-  if (params.has("mode")) {
-    window.setProfileMode(params.get("mode"));
-  }
-  if (params.has("private")) {
-    window.setPrivacyMode(params.get("private") === "true");
-  }
-
   document.querySelectorAll(".review-body").forEach((p) => {
     const full = p.getAttribute("data-full-text") || p.innerText.trim();
     p.setAttribute("data-full-text", full);
