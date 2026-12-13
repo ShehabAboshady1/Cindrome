@@ -1,6 +1,7 @@
 import { TMDB_GENRE_IDS } from "./engine/constants.js";
 import { getSimilarityScore } from "./engine/textHelper.js";
 
+// Map intent flags to readable micro-genres
 const getMicroGenreLabel = (intent, fallback) => {
   if (!intent) return fallback;
   if (intent.isDarkComedy) return "dark comedy";
@@ -19,6 +20,7 @@ const getMicroGenreLabel = (intent, fallback) => {
   return fallback;
 };
 
+// Generate natural reply templates for results
 export const generateResponseText = (
   intent,
   count,
@@ -145,6 +147,7 @@ export const generateResponseText = (
   return templates[Math.floor(Math.random() * templates.length)];
 };
 
+// Build final message with fallback summaries
 export const buildReplyMessage = ({
   rawPrompt,
   parsedIntent: intent,
@@ -319,7 +322,7 @@ export const buildReplyMessage = ({
     resolvedAnchorNames,
   );
 };
-
+// Format TMDB items into frontend cards
 export const formatRecCards = (items = [], watchlistSet = new Set()) => {
   return items.map((item) => {
     const isAnime =
@@ -349,6 +352,7 @@ export const formatRecCards = (items = [], watchlistSet = new Set()) => {
   });
 };
 
+// Log scoring breakdown table to console
 export const logEngineStats = ({
   currentUserId: uid,
   userReviewsCount: reviewsCount,

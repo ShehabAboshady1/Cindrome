@@ -23,10 +23,11 @@ export const genreMap = {
   10759: "Action & Adventure",
   10765: "Sci-Fi & Fantasy",
 };
-
+// Detect sports-related titles or descriptions
 const sportsRegex =
   /\b(sport|sports|football|soccer|volleyball|basketball|boxing|boxer|baseball|tennis|skating|swimming|swimmer|table tennis|ping pong|badminton|rugby|judo|karate|wrestling|athlete|athletics|striker)\b/i;
 
+// Escape HTML and highlight @mentions
 export function formatCommentText(text) {
   if (!text) return "";
   return text
@@ -37,7 +38,7 @@ export function formatCommentText(text) {
       (match) => `<span class="comment-mention">${match}</span>`,
     );
 }
-
+// Normalize TMDB item for UI cards
 export const formatCard = (item, defaultType = "MOVIE", forcedGenre = null) => {
   const mType = item.media_type || (defaultType === "MOVIE" ? "movie" : "tv");
   let type = defaultType;
@@ -87,7 +88,7 @@ export const formatCard = (item, defaultType = "MOVIE", forcedGenre = null) => {
     subtitle: `${genreLabel} • ${year}`,
   };
 };
-
+// Fetch user's saved watchlist IDs
 export async function getUserWatchlistIds(userId) {
   if (!userId) return [];
   try {
@@ -101,7 +102,7 @@ export async function getUserWatchlistIds(userId) {
     return [];
   }
 }
-
+// Fetch user's liked media IDs
 export async function getUserLikedMediaIds(userId) {
   if (!userId) return [];
   try {

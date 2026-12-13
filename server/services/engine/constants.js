@@ -178,6 +178,7 @@ export const AMBIGUOUS_PERSON_MAP = {
     "Are you looking for Egyptian movies starring Ahmed Zaki, Ahmed Helmy, or Ahmed Ezz?",
 };
 
+// Stopwords excluded from person name extraction
 export const NON_DIRECTOR_WORDS = new Set([
   "after",
   "before",
@@ -667,6 +668,7 @@ export const REGION_MAP = [
   },
 ];
 
+// Popular anchor titles with default genres
 export const KNOWN_ICONIC_ANCHORS = [
   { canonical: "Interstellar", genre: "scifi", flag: "isPhilosophicalSciFi" },
   { canonical: "Inception", genre: "scifi", flag: "isMindBlowingAction" },
@@ -1074,6 +1076,7 @@ export const ENGINE_LEXICON = [
   "hitchcock",
 ];
 
+// Common spelling fixes for prompt normalization
 export const COMMON_TYPOS_MAP = {
   ur: "your",
   u: "you",
@@ -2262,6 +2265,7 @@ export const TMDB_ID_TO_NAME = {
   10768: "War & Politics",
 };
 
+// Content safety and era exclusion filters
 export const ECCHI_FILTER_RX =
   /\b(high school dxd|dxd|ecchi|harem|fanservice|fan service|hentai|erotic|borderline porn|kiss x sis|to love-ru|to love ru|monster musume|prison school|interspecies reviewers|yosuga no sora|shinmai maou|redo of healer|seikon no qwaser|valkyrie drive|queen's blade|shimoneta|testament of sister new devil|sekirei|freezing|heaven's lost property|rosario \+ vampire|ikkitousen|maken-ki|trinity seven|hybrid x heart|hundred\b|infinite stratos|date a live|danmachi|is it wrong to try to pick up girls in a dungeon|arrow of the orion|quintessential quintuplets|gotoubun no hanayome|my next life as a villainess|all routes lead to doom|hamefura|rent-a-girlfriend|kanojo okarishimasu|girlfriend, girlfriend|kanojo mo kanojo|domestic girlfriend|scum's wish|food wars|shokugeki no soma|goblin slayer|mushoku tensei|no game no life|how not to summon a demon lord|arifureta|strike the blood|chivalry of a failed knight|the asterisk war|saekano)\b/i;
 

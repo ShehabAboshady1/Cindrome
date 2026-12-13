@@ -2,6 +2,7 @@ import { KNOWN_DIRECTORS, genreMap, TMDB_GENRE_IDS } from "./constants.js";
 import { normalizePromptSpelling } from "./textHelper.js";
 import { parseQuery } from "./queryParser.js";
 
+// Extract previous user prompts from history
 export const getUserPreviousTexts = (history = []) => {
   return Array.isArray(history)
     ? history
@@ -10,6 +11,7 @@ export const getUserPreviousTexts = (history = []) => {
     : [];
 };
 
+// Collect already recommended IDs to avoid repeats
 export const getSessionSeenIds = (history = []) => {
   const seenIds = new Set();
   if (Array.isArray(history)) {
@@ -24,6 +26,7 @@ export const getSessionSeenIds = (history = []) => {
   return seenIds;
 };
 
+// Merge prior chat constraints with current prompt
 export const mergeContext = (
   intent,
   prevTexts = [],
@@ -69,6 +72,7 @@ export const mergeContext = (
   let histWantsAnime = false;
   let histNoViolence = false;
 
+  // Replay history turns to rebuild active filters
   for (const prevText of prevTexts) {
     const prevNorm = normalizePromptSpelling(prevText);
     const prevParsed = parseQuery(prevNorm, focus);
@@ -261,6 +265,7 @@ export const mergeContext = (
     );
   }
 
+  // Apply relaxed or inherited era, format, and origin
   if (relaxed.dropEra) {
     intent.minYear = null;
     intent.maxYear = null;

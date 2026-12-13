@@ -1,3 +1,4 @@
+/* Toggle visibility by auth state */
 body.logged-out .user-only {
   display: none;
 }
@@ -56,6 +57,7 @@ header {
   margin-left: auto;
 }
 
+/* Auth, log, and search buttons */
 .nav-actions {
   display: flex;
   align-items: center;

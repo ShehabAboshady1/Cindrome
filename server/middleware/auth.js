@@ -1,3 +1,4 @@
+// Protect private routes and APIs
 export function ensureAuthenticated(req, res, next) {
   if (req.isAuthenticated()) {
     return next();
@@ -9,7 +10,7 @@ export function ensureAuthenticated(req, res, next) {
 
   res.redirect("/sign-in");
 }
-
+// Redirect logged-in users away from auth pages
 export function ensureNotAuthenticated(req, res, next) {
   if (!req.isAuthenticated()) {
     return next();

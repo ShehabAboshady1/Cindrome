@@ -3,10 +3,11 @@ import { ensureAuthenticated } from "../middleware/auth.js";
 import * as reviewController from "../controllers/reviewController.js";
 
 const router = express.Router();
-
+// Diary and single review page routes
 router.get("/diary", ensureAuthenticated, reviewController.renderDiary);
 router.get("/review/:id", reviewController.renderSingleReview);
 
+// Protected endpoints for review CRUD operations
 router.post(
   "/api/reviews/log",
   ensureAuthenticated,
@@ -23,6 +24,7 @@ router.delete(
   reviewController.deleteReview,
 );
 
+// Protected endpoints for likes and comments
 router.post(
   "/api/reviews/:id/like",
   ensureAuthenticated,

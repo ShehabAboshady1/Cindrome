@@ -30,6 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Validate password strength rules in real-time
   function checkPassword(val) {
     const hasLen = val.length >= 8;
     const hasUpper = /[A-Z]/.test(val);
@@ -54,6 +55,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (passInput.value.length > 0) clearErr(passInput, passErr);
   });
 
+  // Validate registration fields before form submission
   form.addEventListener("submit", (e) => {
     e.preventDefault();
 

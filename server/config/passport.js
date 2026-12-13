@@ -2,7 +2,7 @@ import passport from "passport";
 import LocalStrategy from "passport-local";
 import bcrypt from "bcrypt";
 import db from "./db.js";
-
+// Authenticate user via email or username and verify hashed password
 passport.use(
   new LocalStrategy(
     { usernameField: "email", passwordField: "password" },

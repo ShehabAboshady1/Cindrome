@@ -25,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ".single-list-actions-inline .share-btn",
   );
 
+  // Validate registration fields before form submission
   if (listLikeBtn) {
     listLikeBtn.addEventListener("click", async () => {
       const listId = listLikeBtn.getAttribute("data-list-id");
@@ -59,6 +60,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Copy current list URL to clipboard
   if (shareBtn) {
     shareBtn.addEventListener("click", async () => {
       const span = shareBtn.querySelector("span");
@@ -91,6 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const cancelDelBtn = document.getElementById("cancelDeleteListBtn");
   const confirmDelBtn = document.getElementById("confirmDeleteListBtn");
 
+  // Confirm and delete list via API
   if (delBtn && delModal) {
     delBtn.addEventListener("click", () => {
       delModal.style.display = "flex";
@@ -191,6 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Dispatch event to open list editor
   const editBtn = document.getElementById("editListTriggerBtn");
   if (editBtn) {
     editBtn.addEventListener("click", () => {

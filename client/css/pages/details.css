@@ -310,7 +310,33 @@ body {
   gap: 10px;
   margin-bottom: 16px;
   overflow-x: auto;
-  padding-bottom: 4px;
+  padding-bottom: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-teal) transparent;
+}
+
+.seasons-sub-nav::-webkit-scrollbar {
+  height: 4px;
+}
+
+.seasons-sub-nav::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 4px;
+}
+
+.seasons-sub-nav::-webkit-scrollbar-thumb {
+  background: var(--accent-teal);
+  border-radius: 4px;
+}
+
+.seasons-sub-nav::-webkit-scrollbar-thumb:hover {
+  background: #0bd1d1;
+}
+
+.seasons-sub-nav::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .season-btn {
@@ -354,10 +380,12 @@ body {
   max-height: 360px;
   overflow-y: auto;
   padding-right: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent-teal) transparent;
 }
 
 .minimal-ep-list::-webkit-scrollbar {
-  width: 5px;
+  width: 4px;
 }
 
 .minimal-ep-list::-webkit-scrollbar-track {
@@ -366,12 +394,18 @@ body {
 }
 
 .minimal-ep-list::-webkit-scrollbar-thumb {
-  background: rgba(0, 180, 216, 0.2);
+  background: var(--accent-teal);
   border-radius: 4px;
 }
 
 .minimal-ep-list::-webkit-scrollbar-thumb:hover {
-  background: var(--accent-teal, #00b4d8);
+  background: #0bd1d1;
+}
+
+.minimal-ep-list::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
 }
 
 .ep-row.ep-link {

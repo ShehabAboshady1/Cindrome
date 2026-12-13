@@ -2,6 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const wrapper = document.getElementById("reviewTextWrapper");
   const badge = document.getElementById("spoilerBadge");
 
+  // Reveal hidden spoiler review text
   function showSpoiler() {
     if (wrapper && wrapper.classList.contains("is-spoiler")) {
       wrapper.classList.remove("is-spoiler");
@@ -17,6 +18,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const likeBtn = document.getElementById("reviewLikeBtn");
   const shareBtn = document.getElementById("reviewShareBtn");
 
+  // Toggle like status on single review
   if (likeBtn) {
     likeBtn.addEventListener("click", async () => {
       const revId = window.location.pathname.split("/").pop();

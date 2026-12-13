@@ -2,6 +2,7 @@ import db from "../config/db.js";
 import axios from "axios";
 import bcrypt from "bcrypt";
 
+// Render user watchlist with like status
 export const renderWatchlist = async (req, res) => {
   try {
     const sql = `
@@ -21,6 +22,7 @@ export const renderWatchlist = async (req, res) => {
   }
 };
 
+// Add or remove item from watchlist
 export const toggleWatchlist = async (req, res) => {
   const { tmdb_id, media_type } = req.body;
   if (!tmdb_id || !media_type)
@@ -92,6 +94,7 @@ export const toggleWatchlist = async (req, res) => {
   }
 };
 
+// Add or remove item from favorites
 export const toggleLike = async (req, res) => {
   const { tmdb_id, media_type } = req.body;
   if (!tmdb_id || !media_type)
@@ -162,6 +165,7 @@ export const toggleLike = async (req, res) => {
   }
 };
 
+// Follow or unfollow another user account
 export const toggleFollow = async (req, res) => {
   const uid = req.user.id;
   const { followingId } = req.body;
@@ -222,6 +226,7 @@ export const updateSettings = async (req, res) => {
   }
 };
 
+// Update user email or password securely
 export const updateAccountSecurity = async (req, res) => {
   const { newEmail, currentPassword, newPassword } = req.body;
   try {
@@ -264,6 +269,7 @@ export const updateAccountSecurity = async (req, res) => {
   }
 };
 
+// Delete user account and related records
 export const deleteAccount = async (req, res) => {
   try {
     await db.query("BEGIN");
@@ -286,6 +292,7 @@ export const deleteAccount = async (req, res) => {
   }
 };
 
+// Render full user profile with watch stats
 export const renderProfile = async (req, res, next) => {
   try {
     const uname = req.params.username;

@@ -30,7 +30,7 @@ export { getFranchiseKey, resolveKnownFuzzyTitle, selectBestAnchorMatch };
 
 const dbContextCache = new Map();
 const CACHE_TTL = 60 * 1000;
-
+// Fetch user stats and history with 60s cache
 const getUserDbContext = async (uid, apiKey) => {
   const cached = dbContextCache.get(uid);
   if (cached && Date.now() - cached.ts < CACHE_TTL) {
@@ -86,7 +86,7 @@ const getUserDbContext = async (uid, apiKey) => {
   dbContextCache.set(uid, { ts: Date.now(), data });
   return data;
 };
-
+// Main Drome AI recommendation pipeline
 export const processChat = async (req, res) => {
   try {
     if (!req.user || !req.user.id) {
@@ -104,7 +104,7 @@ export const processChat = async (req, res) => {
     const apiKey = process.env.TMDB_API_KEY;
     const rawPrompt = prompt.trim();
     const cleanPrompt = normalizePromptSpelling(rawPrompt);
-
+    // Determine target media focus type
     let focus = focusType.toLowerCase().trim();
     if (focus === "movies" || focus === "movies only") focus = "movie";
     if (
@@ -138,6 +138,7 @@ export const processChat = async (req, res) => {
 
     const prevTexts = getUserPreviousTexts(history);
 
+    // Parse user intent from prompt
     let intent = CindromeEngine.parseQuery(rawPrompt, focus, reviewsCount);
 
     if (!intent.isValid) {
@@ -203,6 +204,8 @@ export const processChat = async (req, res) => {
       Boolean(intent.extractedDirector) ||
       (Array.isArray(intent.actors) && intent.actors.length > 0);
 
+    // Resolve misspelled or shorthand reference titles
+
     const fuzzyTitle = intent.extractedReferenceTitle
       ? resolveKnownFuzzyTitle(intent.extractedReferenceTitle, cleanPrompt)
       : cleanPrompt.split(/\s+/).filter(Boolean).length <= 4 &&
@@ -237,6 +240,7 @@ export const processChat = async (req, res) => {
       intent.isValid = true;
     }
 
+    // Merge previous chat turns if follow-up query
     if (prevTexts.length > 0) {
       intent = mergeContext(intent, prevTexts, cleanPrompt, focus);
     }
@@ -279,8 +283,8 @@ export const processChat = async (req, res) => {
     }
 
     const isPre1980 = Boolean(
-    (intent.minYear !== null && intent.minYear < 1980) ||
-    (intent.maxYear !== null && intent.maxYear < 1980),
+      (intent.minYear !== null && intent.minYear < 1980) ||
+      (intent.maxYear !== null && intent.maxYear < 1980),
     );
     const isArabicQuery = Boolean(
       intent.detectedLanguage === "ar" ||
@@ -302,7 +306,7 @@ export const processChat = async (req, res) => {
           ].includes(o),
         )),
     );
-
+    // Set dynamic minimum rating threshold
     const hasActor = Array.isArray(intent.actors) && intent.actors.length > 0;
     const baseFloor = isPre1980 || isArabicQuery ? 5.5 : hasActor ? 6.0 : 6.8;
     const ratingFloor = Math.max(baseFloor, intent.minRating || baseFloor);
@@ -401,6 +405,7 @@ export const processChat = async (req, res) => {
       ) ||
         isAmbiguousShort);
 
+    // Check if reference title is actually a person
     if (
       refTitles.length === 1 &&
       (!intent.actors || intent.actors.length === 0) &&
@@ -456,6 +461,7 @@ export const processChat = async (req, res) => {
       !hasSimKeyword &&
       rawPrompt.split(/\s+/).filter(Boolean).length <= 6;
 
+    // Resolve reference titles into TMDB media objects
     const resolvedRaw = await Promise.all(
       refTitles.map((t) => resolveAnchorMedia(t, intent, cleanPrompt, apiKey)),
     );
@@ -554,9 +560,9 @@ export const processChat = async (req, res) => {
       intent.isCyberpunk ||
       intent.isPhilosophicalSciFi ||
       intent.isHeistRobbery;
-
+    // Handle cold-start users with vague prompts
     if (
-      reviewsCount < 3 &&
+      reviewsCount < 5 &&
       anchorNames.length === 0 &&
       !hasSpecifics &&
       prevTexts.length === 0
@@ -573,6 +579,7 @@ export const processChat = async (req, res) => {
     const seenIds = getSessionSeenIds(history);
     const getWatchedIdsFn = async () => watchedSet;
 
+    // Fetch candidate pool from TMDB
     const {
       candidates,
       resolvedDirectorId,
@@ -601,6 +608,7 @@ export const processChat = async (req, res) => {
       ? Math.max(6.0, intent.minRating || 6.0)
       : ratingFloor;
 
+    // Score and rank candidates
     const ranked = CindromeEngine.scoreAndRank(
       candidates,
       intent,
@@ -637,6 +645,7 @@ export const processChat = async (req, res) => {
       }
     }
 
+    // Deduplicate franchises and pick top 4
     let topPicks = [];
     const deduped = [];
     const seenFranchises = new Set();
@@ -752,6 +761,7 @@ export const processChat = async (req, res) => {
 
     const cards = formatRecCards(topPicks, watchlistSet);
 
+    // Format final natural language response
     const replyMsg = buildReplyMessage({
       rawPrompt,
       parsedIntent: intent,

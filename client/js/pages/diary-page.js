@@ -23,6 +23,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Delete diary entry via backend API
   if (confirmDelBtn) {
     confirmDelBtn.addEventListener("click", async () => {
       if (!pendingDelete) return;
@@ -93,6 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Populate log modal with existing entry
   editBtns.forEach((btn) => {
     btn.addEventListener("click", function () {
       const rating = parseFloat(this.getAttribute("data-rating")) || 0;

@@ -1,3 +1,4 @@
+// Intercept unauthorized requests and show toast
 (function initAuthGuard() {
   const isLoggedOut = () =>
     document.body && document.body.classList.contains("logged-out");
@@ -80,6 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Log Modal
   const logModal = document.getElementById("logModal");
   const openLogBtn = document.getElementById("openLogModal");
   const navLogBtn = document.getElementById("navLogBtn");
@@ -140,6 +142,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const stars = document.querySelectorAll("#logModal .rate-star");
   let rating = 0;
 
+  // Render half and full star ratings
   function renderStars(val) {
     stars.forEach((star, idx) => {
       star.classList.remove("fa-solid", "fa-regular", "fa-star-half-stroke");
@@ -174,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
+// Toggle watchlist status with loading feedback
 async function toggleWatchlist(btn, tmdbId, mediaType) {
   if (!window.requireAuth("Sign in to add titles to your watchlist.")) return;
 
@@ -220,6 +224,7 @@ async function toggleWatchlist(btn, tmdbId, mediaType) {
   }
 }
 
+// Toggle favorite status via backend API
 async function toggleLike(btn, tmdbId, mediaType) {
   if (!window.requireAuth("Sign in to like movies and shows.")) return;
 

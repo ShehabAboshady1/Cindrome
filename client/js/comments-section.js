@@ -27,6 +27,7 @@ document.addEventListener("DOMContentLoaded", () => {
     countHeader.textContent = total + delta;
   }
 
+  // Clone template and populate comment node
   function buildCommentEl(data, isReply = false) {
     if (!template) return null;
     const clone = template.content.cloneNode(true);
@@ -62,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return root;
   }
 
+  // Post top-level comment to backend API
   async function submitMainComment() {
     if (!mainInput || !targetId) return;
     const text = mainInput.value.trim();
@@ -137,6 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
 
+    // Handle inline replies and comment likes
     listEl.addEventListener("click", async (e) => {
       const replyTrigger = e.target.closest(".reply-trigger");
       if (replyTrigger) {

@@ -1,6 +1,7 @@
 import { themeKeywords, TMDB_THEME_IDS, TMDB_GENRE_IDS } from "./constants.js";
 import { getSimilarityScore } from "./textHelper.js";
 
+// Score and rank candidates using hybrid weights
 export const scoreAndRank = (
   candidates,
   intent,
@@ -267,6 +268,7 @@ export const scoreAndRank = (
       const lookupType = item.media_type === "movie" ? "movie" : "tv";
       const genreMap = TMDB_GENRE_IDS[lookupType] || TMDB_GENRE_IDS.movie;
 
+      // Compute intent score from genres and themes
       if (intent.detectedGenres.length > 0) {
         const scores = intent.detectedGenres.map((genre) => {
           if (genre === "sports") {

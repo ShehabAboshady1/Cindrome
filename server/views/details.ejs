@@ -26,6 +26,7 @@
     </header>
 
     <main class="details-page">
+        <!-- Media hero poster and action buttons -->
         <section class="details-hero"
             style="background-image: linear-gradient(rgba(8,15,14,0.88), rgba(8,15,14,0.88)), url('<%= media.backdrop %>'); background-position: center; background-size: cover;">
             <div class="nav-container hero-content-left">
@@ -81,6 +82,7 @@
         </section>
 
         <section class="nav-container details-content">
+            <!-- Synopsis, creator, and status overview -->
             <div class="detail-section details-panel" id="sec-overview">
                 <h3 class="section-title">Overview</h3>
                 <p class="short-summary">
@@ -103,7 +105,7 @@
                     </div>
                 </div>
             </div>
-
+            <!-- Dynamic seasons and episodes list -->
             <% if (media.type==='tv' && media.episodes && media.episodes.length> 0) { %>
                 <div class="detail-section details-panel" id="sec-episodes" data-tv-id="<%= media.id %>">
                     <h3 class="section-title">Episodes</h3>
@@ -135,7 +137,7 @@
                     </div>
                 </div>
                 <% } %>
-
+                    <!-- Horizontal cast members carousel -->
                     <div class="detail-section details-panel" id="sec-cast">
                         <div class="section-header-flex">
                             <h3 class="section-title">Cast</h3>
@@ -168,7 +170,7 @@
                             </div>
                         </div>
                     </div>
-
+                    <!-- Community reviews with spoiler protection -->
                     <div class="detail-section details-panel" id="sec-reviews">
                         <div class="reviews-section-header">
                             <div class="reviews-section-heading">
@@ -307,8 +309,9 @@
                                             <% } %>
                         </div>
                     </div>
-
+                    //Similar recommended titles carousel
                     <% if (media.recommendations && media.recommendations.length> 0) { %>
+
                         <div class="detail-section details-panel" id="sec-more-like-this">
                             <section class="carousel-section">
                                 <div class="carousel-header">

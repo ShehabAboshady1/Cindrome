@@ -29,6 +29,7 @@
             <h1 class="watchlist-title">Watchlist</h1>
         </section>
 
+        <!-- Client-side search and type filter bar -->
         <section class="watchlist-filter-section" aria-label="Content Filters">
             <form class="filter-bar-container" role="search" onsubmit="return false;">
                 <div class="filter-search-box">
@@ -68,6 +69,7 @@
                     </span>
                 </div>
 
+                <!-- Saved watchlist items grid with actions -->
                 <div class="watchlist-cards-grid">
                     <% if (typeof watchlistItems !=='undefined' && watchlistItems.length> 0) { %>
                         <% watchlistItems.forEach(item=> { %>

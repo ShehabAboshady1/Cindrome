@@ -9,6 +9,7 @@ export const renderListsPage = (req, res) => {
   }
 };
 
+// Fetch paginated public lists with filters
 export const exploreListsApi = async (req, res) => {
   try {
     const { search = "", filter = "Popular", page = 1 } = req.query;
@@ -69,6 +70,7 @@ export const exploreListsApi = async (req, res) => {
   }
 };
 
+// Render single list with items and comments
 export const renderSingleList = async (req, res) => {
   try {
     const listId = req.query.id;
@@ -150,6 +152,7 @@ export const renderSingleList = async (req, res) => {
   }
 };
 
+// Create new list using database transaction
 export const createList = async (req, res) => {
   const { title, is_private, items } = req.body;
   if (!title?.trim())
@@ -216,6 +219,7 @@ export const deleteList = async (req, res) => {
   }
 };
 
+// Update list metadata and replace items
 export const updateList = async (req, res) => {
   const { title, is_private, items } = req.body;
   try {
@@ -256,6 +260,7 @@ export const updateList = async (req, res) => {
   }
 };
 
+// Toggle user like on a list
 export const toggleListLike = async (req, res) => {
   try {
     const existing = await db.query(
@@ -279,6 +284,7 @@ export const toggleListLike = async (req, res) => {
   }
 };
 
+// Post comment or reply on list
 export const addListComment = async (req, res) => {
   if (!req.body.content?.trim())
     return res.status(400).json({ error: "Empty comment" });

@@ -3,7 +3,7 @@ import { ensureAuthenticated } from "../middleware/auth.js";
 import * as userController from "../controllers/userController.js";
 
 const router = express.Router();
-
+// Protected watchlist, favorites, and follow routes
 router.get("/watchlist", ensureAuthenticated, userController.renderWatchlist);
 router.post(
   "/api/watchlist/toggle",
@@ -17,8 +17,10 @@ router.post(
   userController.toggleFollow,
 );
 
+// Public user profile view route
 router.get("/profile/:username", userController.renderProfile);
 
+// Protected account settings and security routes
 router.get("/settings", ensureAuthenticated, userController.renderSettings);
 router.put(
   "/api/settings/preferences",

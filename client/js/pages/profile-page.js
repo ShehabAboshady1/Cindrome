@@ -1,3 +1,4 @@
+// Update follow button UI states
 window.setFollowState = function (state) {
   const btn = document.getElementById("followBtn");
   if (!btn) return;
@@ -27,6 +28,7 @@ window.setFollowState = function (state) {
   }
 };
 
+// Switch active profile tab and sidebar
 window.switchProfileTab = function (tabId, btnEl) {
   document.querySelectorAll(".profile-tab-panel").forEach((panel) => {
     panel.style.display = "none";
@@ -105,6 +107,7 @@ window.selectDropdownOption = function (optEl, spanId) {
   if (dd) dd.removeAttribute("open");
 };
 
+// Handle profile edit modal and uploads
 function initEditModal() {
   const modal = document.getElementById("editProfileModal");
   const openBtn = document.getElementById("editProfileBtn");
@@ -460,6 +463,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initEditModal();
   initProfileListModal();
 
+  // Remove media item from profile favorites
   window.toggleFavoriteProfile = async function (btn, tmdbId, mediaType) {
     const prevHtml = btn.innerHTML;
     btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin" style="font-size: 1.1rem; color: #a0aec0;"></i>`;
@@ -498,6 +502,7 @@ document.addEventListener("DOMContentLoaded", () => {
   );
   const feed = document.querySelector(".minimal-reviews-feed");
 
+  // Filter and sort profile review cards
   function filterReviews() {
     if (!feed) return;
 

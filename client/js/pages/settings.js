@@ -19,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Save privacy and notification preferences
   async function savePrefs(btn) {
     const isPrivate =
       document.getElementById("privateAccountToggle")?.checked || false;
@@ -67,6 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const updatePassBtn = document.getElementById("updatePasswordBtn");
   const changeEmailBtn = document.getElementById("changeEmailBtn");
 
+  // Update user email or password
   async function saveSecurity(btn, mode) {
     const newEmail = document.getElementById("newEmailInput")?.value.trim();
     const currentPassword = document
@@ -157,6 +159,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (e.target === delModal) closeModal();
   });
 
+  // Permanently delete account and clear storage
   if (confirmDelBtn) {
     confirmDelBtn.addEventListener("click", async () => {
       try {

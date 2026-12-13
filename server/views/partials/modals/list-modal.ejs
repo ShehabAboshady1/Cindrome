@@ -1,3 +1,4 @@
+<!-- Create and edit list modal -->
 <div class="log-modal-overlay" id="createListModal" style="display: none;">
     <div class="log-modal-container create-list-container">
         <button class="close-modal-btn" id="closeCreateListBtn" aria-label="Close modal">&times;</button>
@@ -27,6 +28,7 @@
                 </div>
             </div>
 
+            <!-- Draggable selected media items container -->
             <div class="added-items-container-box">
                 <div class="added-mini-cards-grid" id="addedItemsContainer"></div>
             </div>
@@ -41,6 +43,7 @@
     </div>
 </div>
 
+<!-- Template for draggable list item -->
 <template id="miniCardTemplate">
     <div class="mini-content-card modal-mini-card" draggable="true">
         <div class="mini-card-media">

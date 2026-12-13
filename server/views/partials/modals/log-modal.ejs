@@ -15,6 +15,7 @@
                 <div class="log-search-results" id="logSearchResults"></div>
             </div>
 
+            <!-- Selected media header and selectors -->
             <div class="log-item-header">
                 <input type="hidden" id="logMediaId" value="<%= hasMedia ? media.id : '' %>">
                 <input type="hidden" id="logMediaType" value="<%= hasMedia ? media.type : '' %>">
@@ -73,6 +74,7 @@
             </div>
 
             <form class="log-form" onsubmit="return false;">
+                <!-- Star rating and status toggles -->
                 <div class="log-toolbar">
                     <div class="star-rating-input" id="starRating">
                         <i class="fa-regular fa-star rate-star" data-index="0"></i>

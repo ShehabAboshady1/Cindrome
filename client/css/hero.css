@@ -36,6 +36,7 @@
   padding: 40px 20px;
 }
 
+/* Hero title, badges, and metadata */
 .hero-content {
   max-width: 720px;
 }
@@ -119,6 +120,7 @@
   max-width: 620px;
 }
 
+/* Primary and watchlist action buttons */
 .hero-actions {
   display: flex;
   gap: 14px;

@@ -9,6 +9,7 @@
         </h2>
     </div>
 
+    <!-- New comment input box -->
     <div class="add-comment-box">
         <img src="<%= locals.user && locals.user.avatar_url ? locals.user.avatar_url : '/assets/avatars/default-avatar.jpeg' %>"
             alt="My Avatar" class="comment-avatar" id="currentUserMainAvatar"
@@ -27,6 +28,7 @@
 
     <hr class="comments-divider">
 
+    <!-- Render comment threads and replies -->
     <div class="comments-list" id="commentsListContainer">
         <% if (typeof mainComments !=='undefined' && mainComments.length> 0) { %>
             <% mainComments.forEach(comment=> { %>
@@ -160,6 +162,7 @@
     </div>
 </section>
 
+<!-- Client-side template for new comments -->
 <template id="commentTemplate">
     <div class="comment-thread">
         <div class="single-comment">

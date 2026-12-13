@@ -4,10 +4,12 @@ import * as listController from "../controllers/listController.js";
 
 const router = express.Router();
 
+// Public list pages and explore API
 router.get("/lists", listController.renderListsPage);
 router.get("/single-list", listController.renderSingleList);
 router.get("/api/lists/explore", listController.exploreListsApi);
 
+// Protected endpoints for list CRUD operations
 router.post(
   "/api/lists/create",
   ensureAuthenticated,

@@ -7,6 +7,7 @@ if (section) {
   const cards = document.querySelectorAll(".mini-content-card");
   const countEl = document.querySelector(".grid-count-text");
 
+  // Filter watchlist cards by title and type
   function applyFilter() {
     const q = searchInput.value.toLowerCase().trim();
     const activePill = section.querySelector(".type-pill.active");

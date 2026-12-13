@@ -31,6 +31,7 @@
         <div class="banner-overlay"></div>
     </div>
 
+    <!-- User avatar, bio, and follow actions -->
     <div class="profile-header-container">
         <div class="profile-avatar-wrapper">
             <img src="<%= profileUser.avatar_url || '/assets/avatars/default-avatar.jpeg' %>"
@@ -128,6 +129,8 @@
 
         <main class="profile-main-container" id="mainContainer">
             <section class="profile-content">
+
+                <!-- Favorites and currently watching overview -->
                 <div id="panel-overview" class="profile-tab-panel active-panel">
                     <div class="profile-card-box">
                         <div class="profile-box-header">
@@ -244,6 +247,7 @@
                     </div>
                 </div>
 
+                //User written reviews feed panel
                 <div id="panel-reviews" class="profile-tab-panel" style="display: none;">
                     <div class="profile-reviews-container">
                         <div class="profile-box-header" style="margin-bottom: 25px;">
@@ -393,6 +397,7 @@
                     </div>
                 </div>
 
+                //User lists carousel panel
                 <div id="panel-lists" class="profile-tab-panel" style="display: none;">
                     <div class="profile-lists-container">
                         <div class="profile-box-header">
@@ -606,6 +611,7 @@
 
     <%- include("partials/footer.ejs") %>
 
+        // Edit profile details and images modal
         <div id="editProfileModal" class="modal-overlay">
             <div class="modal-content">
                 <div class="modal-header">

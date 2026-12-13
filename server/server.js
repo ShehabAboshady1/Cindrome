@@ -21,10 +21,11 @@ const port = process.env.PORT || 3000;
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 app.set("trust proxy", 1);
+// Serve static frontend files and parse incoming form
 app.use(express.static(path.join(__dirname, "../client")));
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
-
+// Store user sessions in PostgreSQL for 30 days
 app.use(
   session({
     store: new pgSession({
@@ -44,7 +45,7 @@ app.use(
 
 app.use(passport.initialize());
 app.use(passport.session());
-
+// Send current user, watchlist, and liked items to all EJS templates
 app.use(async (req, res, next) => {
   res.locals.user = req.user;
   if (req.user) {

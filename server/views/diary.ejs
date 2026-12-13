@@ -29,7 +29,7 @@
             <p class="diary-teal-subtitle">You have logged <%= currentYearCount %> items in <%= currentYear %>
             </p>
         </div>
-
+        <!-- Watch logs grouped monthly -->
         <div class="diary-list-container">
             <% if (Object.keys(groupedLogs).length> 0) { %>
                 <% for (const [monthYear, logs] of Object.entries(groupedLogs)) { %>
@@ -81,7 +81,7 @@
                                                                 <% } %>
                                         </div>
                                         <% } %>
-
+                                            <!-- Liked, reviewed, and rewatch badges -->
                                             <div class="diary-status-badges">
                                                 <% if (entry.liked) { %>
                                                     <span title="Favorited" style="cursor: help;">
@@ -141,8 +141,9 @@
                                     </a>
                                     <% } %>
                             </div>
-
+                            //Edit and delete log triggers
                             <div class="diary-actions-col">
+
                                 <button class="diary-square-btn edit-btn" title="Edit"
                                     data-reviewid="<%= entry.review_id %>" data-tmdbid="<%= entry.tmdb_id %>"
                                     data-title="<%= entry.title %>"
@@ -190,6 +191,7 @@
         </div>
     </main>
 
+    //Delete log confirmation dialog modal
     <div class="log-modal-overlay" id="deleteConfirmModal" style="display: none; z-index: 10000;">
         <div class="log-modal-container confirm-modal-container">
             <i class="fa-solid fa-trash-can confirm-icon"></i>

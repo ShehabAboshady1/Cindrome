@@ -28,6 +28,7 @@ const queryCache = new Map();
 const QUERY_TTL = 30 * 60 * 1000;
 const MAX_CACHE_SIZE = 500;
 
+// Cached GET wrapper for TMDB API
 const tmdbGet = async (url, config = {}) => {
   const rawParams = config.params || {};
   const pairs = Object.keys(rawParams)
@@ -127,6 +128,7 @@ export const resolveKnownFuzzyTitle = (queryTitle, contextStr = "") => {
   return best;
 };
 
+// Score and pick best anchor match
 export const selectBestAnchorMatch = (
   rawResults,
   queryTitle,
@@ -195,6 +197,7 @@ export const selectBestAnchorMatch = (
   return hasVotes && top.similarity >= minSim ? top : null;
 };
 
+// Build user genre and theme profile
 export const enrichUserProfile = async (
   reviewRows = [],
   favGenres = [],
@@ -298,6 +301,7 @@ export const checkPersonFallback = async (name, cleanPrompt, apiKey) => {
   return null;
 };
 
+// Search TMDB for reference anchor media
 export const resolveAnchorMedia = async (
   rawTitle,
   intent,
@@ -417,6 +421,7 @@ export const resolveAnchorMedia = async (
   }
 };
 
+// Fetch and filter candidate media items
 export const fetchCandidates = async ({
   parsedIntent: intent,
   cleanPrompt,

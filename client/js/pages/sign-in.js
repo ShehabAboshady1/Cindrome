@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const rememberBox = document.getElementById("remember");
   const toggleBtn = document.getElementById("togglePasswordBtn");
 
+  // Restore remembered identifier and toggle password
   const savedId = localStorage.getItem("cindrome_remembered_identifier");
   if (savedId && loginInput) {
     loginInput.value = savedId;

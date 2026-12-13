@@ -21,6 +21,7 @@
   box-shadow: 0 12px 30px rgba(9, 158, 158, 0.2);
 }
 
+/* Four-poster stack effect */
 .poster-stack {
   position: relative;
   width: 100%;
@@ -88,6 +89,7 @@
   transform: translate(18px, -4px) rotate(12deg) scale(0.94);
 }
 
+/* List title, author, and actions */
 .list-info {
   display: flex;
   flex-direction: column;

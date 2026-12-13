@@ -21,6 +21,7 @@
   margin-left: 6px;
 }
 
+/* New comment input bar */
 .add-comment-box {
   display: flex;
   gap: 16px;
@@ -110,6 +111,7 @@
   margin: 0 0 24px 0;
 }
 
+/* Comment threads and user metadata */
 .comments-list {
   display: flex;
   flex-direction: column;
@@ -215,6 +217,7 @@
   user-select: none;
 }
 
+/* Indented nested reply threads */
 .nested-replies {
   margin-left: 52px;
   display: flex;
@@ -237,6 +240,7 @@
   height: 26px;
 }
 
+/* Inline quick reply input box */
 .inline-reply-box {
   display: none;
   align-items: center;

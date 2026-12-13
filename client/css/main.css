@@ -19,6 +19,7 @@ body {
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
+/* Custom browser scrollbar styling */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
@@ -58,6 +59,7 @@ body {
   scrollbar-color: var(--accent-teal) var(--dark-bg, #010a09);
 }
 
+/* Global site footer layout */
 .site-footer {
   width: 100%;
   background-color: var(--dark-bg, #010a09);
@@ -147,6 +149,7 @@ body {
   margin: 0;
 }
 
+/* Floating authentication prompt toast */
 .auth-toast {
   position: fixed;
   bottom: 24px;

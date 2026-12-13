@@ -89,6 +89,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  // Fetch season episodes
   window.updateLogModalEpisodes = async function (seasonNum) {
     const idInput = document.getElementById("logMediaId");
     const epList = document.getElementById("logEpisodeList");
@@ -340,6 +341,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Submit new or updated watch log
   document.querySelectorAll(".log-form").forEach((form) => {
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
@@ -481,6 +483,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Populate list modal for editing mode
   window.addEventListener("openEditListMode", (e) => {
     const { list, items } = e.detail;
     editListId = list.id;
@@ -572,6 +575,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Enable drag and drop card reordering
   function bindDragEvents(card) {
     card.addEventListener("dragstart", onDragStart);
     card.addEventListener("dragend", onDragEnd);
@@ -868,6 +872,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   let activeSearchId = 0;
 
+  // Fetch search results
   async function runGlobalSearch(q) {
     const reqId = ++activeSearchId;
 
@@ -895,6 +900,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Filter, sort, and render search cards
   function renderSearchGrid() {
     if (!resultsGrid) return;
     resultsGrid.innerHTML = "";

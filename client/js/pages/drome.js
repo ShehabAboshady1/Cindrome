@@ -31,6 +31,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let controller = null;
   let history = [];
 
+  // Toggle chat input based on auth
   function checkAuth() {
     if (!isAuth) {
       if (authBanner) authBanner.classList.remove("is-hidden");
@@ -63,6 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {}
   }
 
+  // Restore saved chat history from storage
   function loadChat() {
     if (!storeKey) {
       resetChatDom();
@@ -127,6 +129,7 @@ document.addEventListener("DOMContentLoaded", () => {
     chatInner.insertBefore(clone, typingEl);
   }
 
+  // Build recommendation card with watchlist toggle
   function buildCard(item) {
     const clone = cardTpl.content.cloneNode(true);
     clone.querySelector(".chat-movie-poster").src =
@@ -252,6 +255,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Send prompt and history to Drome
   async function sendPrompt() {
     if (!checkAuth()) return;
 
@@ -334,6 +338,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Abort active request and log stop
   function cancelPrompt() {
     if (controller) controller.abort();
     typingEl.classList.add("is-hidden");

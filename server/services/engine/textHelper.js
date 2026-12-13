@@ -26,6 +26,7 @@ Object.values(themeKeywords).forEach((entry) => {
   });
 });
 
+// Calculate Levenshtein string similarity score
 export const getSimilarityScore = (str1, str2) => {
   const s1 = (str1 || "").toLowerCase().replace(/[^a-z0-9]/g, "");
   const s2 = (str2 || "").toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -45,9 +46,9 @@ export const getSimilarityScore = (str1, str2) => {
     for (let i = 1; i <= len1; i += 1) {
       const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
       dp[j][i] = Math.min(
-        dp[j][i - 1] + 1,
-        dp[j - 1][i] + 1,
-        dp[j - 1][i - 1] + cost,
+        dp[j][i - 1] + 1, // Deletion
+        dp[j - 1][i] + 1, // Insertion
+        dp[j - 1][i - 1] + cost, // Substitution
       );
     }
   }
@@ -63,7 +64,7 @@ export const normalizeInput = (rawText) => {
     .replace(/\s+/g, " ")
     .trim();
 };
-
+// Strip sequel numbers to group franchises
 export const getFranchiseKey = (title) => {
   return (title || "")
     .toLowerCase()
@@ -164,6 +165,7 @@ export const resolveFuzzyAnchorTitle = (candidateStr, contextStr = "") => {
   return best;
 };
 
+// Fuzzy match director name from known list
 export const resolveFuzzyDirector = (candidateStr) => {
   if (!candidateStr || typeof candidateStr !== "string") return null;
 
@@ -358,6 +360,7 @@ const isDescriptivePhrase = (phrase) => {
   );
 };
 
+// Extract actor names from user prompt
 export const extractActors = (rawText, director = null) => {
   if (!rawText || typeof rawText !== "string") return [];
 
@@ -486,6 +489,7 @@ export const extractActors = (rawText, director = null) => {
   return actors;
 };
 
+// Fix common typos and anchor names
 export const normalizePromptSpelling = (rawPrompt) => {
   if (!rawPrompt || typeof rawPrompt !== "string") return "";
 

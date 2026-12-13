@@ -4,6 +4,7 @@ import { formatCard } from "../utils/helpers.js";
 
 const API_KEY = process.env.TMDB_API_KEY;
 
+// Render home page with trending media and lists
 export const renderHome = async (req, res) => {
   try {
     const baseParams = { api_key: API_KEY, page: 1 };
@@ -154,6 +155,7 @@ export const renderHome = async (req, res) => {
   }
 };
 
+// Render anime catalog page from TMDB
 export const renderAnime = async (req, res) => {
   try {
     const url = "https://api.themoviedb.org/3/discover/tv";
@@ -263,6 +265,7 @@ export const renderAnime = async (req, res) => {
   }
 };
 
+// Render movies catalog page from TMDB
 export const renderMovies = async (req, res) => {
   try {
     const url = "https://api.themoviedb.org/3/discover/movie";
@@ -377,6 +380,7 @@ export const renderMovies = async (req, res) => {
   }
 };
 
+// Render TV series catalog page from TMDB
 export const renderSeries = async (req, res) => {
   try {
     const url = "https://api.themoviedb.org/3/discover/tv";
@@ -501,6 +505,7 @@ export const renderSeries = async (req, res) => {
   }
 };
 
+// Render media details, cast, episodes, and reviews
 export const renderDetails = async (req, res) => {
   try {
     const id = req.query.id || "1396";
@@ -656,6 +661,7 @@ export const getSeasonEpisodes = async (req, res) => {
   }
 };
 
+// Render discover pages with filters
 export const renderDiscover = (req, res) => res.render("discover.ejs");
 
 const GENRES = {
@@ -724,6 +730,7 @@ function formatDiscoverItem(item) {
 const prefixCache = new Map();
 const PREFIX_TTL = 5 * 60 * 1000;
 
+// Prefix search across TMDB and local cache
 async function searchPrefixItems(rawQuery, apiKey) {
   const trimmed = rawQuery.trim();
   const clean = trimmed.toLowerCase();
@@ -870,6 +877,7 @@ async function searchPrefixItems(rawQuery, apiKey) {
   return matched;
 }
 
+// Filter and paginate discover catalog API
 export const apiDiscover = async (req, res) => {
   try {
     const {
@@ -1164,6 +1172,7 @@ export const apiDiscover = async (req, res) => {
   }
 };
 
+// Quick autocomplete search endpoint for media
 export const apiSearch = async (req, res) => {
   try {
     const query = req.query.q;

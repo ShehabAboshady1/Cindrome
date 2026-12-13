@@ -49,6 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   bindLogToggles();
 
+  // Fetch paginated community lists from API
   async function loadLists() {
     if (gridEl) gridEl.innerHTML = "";
     if (loaderEl) loaderEl.style.display = "block";
@@ -67,6 +68,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Populate list cards and bind like actions
   function renderLists(lists) {
     if (loaderEl) loaderEl.style.display = "none";
     if (gridEl) gridEl.innerHTML = "";
@@ -175,6 +177,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return n >= 1000 ? `${(n / 1000).toFixed(1)}k` : n;
   }
 
+  // Render pagination buttons for lists grid
   function renderPages(cur, total) {
     if (!pagesEl) return;
     pagesEl.innerHTML = "";

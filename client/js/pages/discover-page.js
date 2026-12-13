@@ -102,6 +102,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Fetch filtered catalog items from API
   async function loadDiscover() {
     if (!gridEl) return;
 
@@ -136,6 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  // Render media cards into discover grid
   function renderGrid(items) {
     gridEl.innerHTML = "";
 
@@ -191,6 +193,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Render dynamic pagination controls and buttons
   function renderPages() {
     if (!navEl) return;
     navEl.innerHTML = "";

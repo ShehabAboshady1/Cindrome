@@ -31,6 +31,7 @@
                 <a href="/sign-in" class="btn-drome-login">Sign In</a>
             </div>
 
+            <!-- Scrollable chat messages and empty state -->
             <div class="chat-messages-container" id="chatContainer">
                 <div class="chat-messages-inner" id="chatInner">
                     <div id="pullToRefreshIndicator" class="pull-to-refresh-indicator">
@@ -66,6 +67,7 @@
                 </div>
             </div>
 
+            <!-- Prompt input box and focus selector -->
             <div class="drome-input-wrapper">
                 <div class="drome-input-box" id="dromeInputBox">
                     <button class="inline-icon-btn" id="newChatBtn" title="New Chat">
@@ -101,6 +103,7 @@
     <%- include("partials/modals/search-modal.ejs") %>
         <%- include("partials/modals/log-modal.ejs") %>
 
+            <!-- Client-side templates for chat bubbles -->
             <template id="userBubbleTemplate">
                 <div class="chat-bubble user-chat-row">
                     <div class="user-bubble-content">
@@ -152,6 +155,7 @@
                 </div>
             </template>
 
+            <!-- Inject user authentication state for JS -->
             <script>
                 window.IS_AUTHENTICATED = <%= typeof user !== 'undefined' && user ? 'true' : 'false' %>;
                 window.CURRENT_USER_ID = "<%= typeof user !== 'undefined' && user ? user.id : '' %>";

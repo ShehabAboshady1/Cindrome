@@ -3,6 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
     ".carousel-section, .lists-section",
   );
 
+  // Bind scroll buttons to carousel tracks
   sections.forEach((section) => {
     const track = section.querySelector(".carousel-track, .lists-track");
     const prevBtn = section.querySelector(

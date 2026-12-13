@@ -61,6 +61,7 @@
   gap: 2px;
 }
 
+/* Hover action buttons bar */
 .mini-card-bar {
   position: absolute;
   bottom: 0;
@@ -130,6 +131,7 @@
   opacity: 1;
 }
 
+/* Hover title tooltip bubble */
 .mini-content-card::after {
   content: attr(data-tooltip);
   position: absolute;

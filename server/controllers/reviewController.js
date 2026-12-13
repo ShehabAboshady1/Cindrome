@@ -2,6 +2,7 @@ import db from "../config/db.js";
 import axios from "axios";
 import { formatCommentText } from "../utils/helpers.js";
 
+// Render user watch diary grouped by month
 export const renderDiary = async (req, res) => {
   try {
     const sql = `
@@ -33,6 +34,7 @@ export const renderDiary = async (req, res) => {
   }
 };
 
+// Render single review with nested comments
 export const renderSingleReview = async (req, res) => {
   try {
     const id = req.params.id;
@@ -107,6 +109,7 @@ export const renderSingleReview = async (req, res) => {
   }
 };
 
+// Cache media metadata and save review log
 export const logReview = async (req, res) => {
   const {
     tmdb_id,
@@ -183,6 +186,7 @@ export const logReview = async (req, res) => {
   }
 };
 
+// Update existing user review entry
 export const updateReview = async (req, res) => {
   const {
     rating,
@@ -228,6 +232,7 @@ export const deleteReview = async (req, res) => {
   }
 };
 
+// Toggle user like on a review
 export const toggleReviewLike = async (req, res) => {
   try {
     const existing = await db.query(
@@ -251,6 +256,7 @@ export const toggleReviewLike = async (req, res) => {
   }
 };
 
+// Post comment or reply on review
 export const addReviewComment = async (req, res) => {
   const { content, parent_comment_id } = req.body;
   if (!content?.trim()) return res.status(400).json({ error: "Empty comment" });

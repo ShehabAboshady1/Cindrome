@@ -11,6 +11,7 @@ router.get("/sign-up", authController.renderSignUp);
 router.post("/register", authController.registerUser);
 router.get("/logout", authController.logoutUser);
 
+// Authenticate user and configure session cookie
 router.post("/login", (req, res, next) => {
   passport.authenticate("local", (err, user) => {
     if (err) return next(err);

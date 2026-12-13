@@ -1,6 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const openLogBtn = document.getElementById("openLogModal");
 
+  // Reset log modal inputs for current media
   function resetLogState() {
     document.querySelectorAll("#logModal .rate-star").forEach((star) => {
       star.classList.remove("fa-solid", "fa-star-half-stroke");
@@ -34,6 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Toggle like status on community reviews
   document.querySelectorAll(".review-like-btn").forEach((btn) => {
     btn.addEventListener("click", async function (e) {
       e.preventDefault();
@@ -73,6 +75,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
+  // Fetch and render episodes per season
   const epSection = document.getElementById("sec-episodes");
   if (epSection) {
     const tvId = epSection.getAttribute("data-tv-id");
@@ -125,7 +128,7 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
   }
-
+  // Reveal blurred spoiler review on click
   document.querySelectorAll(".review-body.blurred").forEach((el) => {
     el.addEventListener("click", function () {
       if (this.classList.contains("blurred")) {

@@ -26,6 +26,8 @@
         </div>
 
         <div class="settings-container">
+
+            <!-- Settings navigation tabs sidebar -->
             <aside class="settings-sidebar">
                 <button class="settings-tab-btn is-active" data-tab="account" type="button">
                     <i class="fa-solid fa-shield-halved"></i>
@@ -42,6 +44,8 @@
             </aside>
 
             <section class="settings-content">
+
+                <!-- Email, password, and account deletion -->
                 <div id="tab-account" class="settings-panel active-panel">
                     <h2 class="panel-title">Account Security</h2>
 
@@ -99,6 +103,7 @@
                     <button type="button" id="openDeleteModalBtn" class="btn-danger">Delete Account</button>
                 </div>
 
+                <!-- Account privacy toggle settings -->
                 <div id="tab-privacy" class="settings-panel" style="display: none;">
                     <h2 class="panel-title">Privacy Settings</h2>
 
@@ -119,6 +124,7 @@
                     </div>
                 </div>
 
+                <!-- Email alert preferences toggles -->
                 <div id="tab-notifications" class="settings-panel" style="display: none;">
                     <h2 class="panel-title">Email Notifications</h2>
 
@@ -157,6 +163,7 @@
 
     <%- include("partials/footer.ejs") %>
 
+        <!-- Permanent account deletion confirmation modal -->
         <div id="deleteAccountModal" class="settings-modal-overlay" style="display: none;">
             <div class="settings-modal-card">
                 <div class="settings-modal-header">

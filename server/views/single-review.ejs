@@ -28,6 +28,7 @@
         </section>
 
         <section class="review-content-container">
+            <!-- Reviewed media poster and episode context -->
             <div class="external-movie-header">
                 <a href="/details?id=<%= review.tmdb_id %>&type=<%= review.media_type %>" class="external-poster-link">
                     <img src="<%= review.poster_path ? 'https://image.tmdb.org/t/p/w500' + review.poster_path : '/assets/posters/poster-odyssey.webp' %>"
@@ -48,6 +49,7 @@
                 </div>
             </div>
 
+            <!-- Reviewer metadata, rating, and review text -->
             <article class="review-card-unified">
                 <div class="card-user-header">
                     <div class="reviewer-meta-inside">

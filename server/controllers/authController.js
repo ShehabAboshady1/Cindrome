@@ -1,9 +1,11 @@
 import bcrypt from "bcrypt";
 import db from "../config/db.js";
 
+// Render sign-in and sign-up pages
 export const renderSignIn = (req, res) => res.render("sign-in.ejs");
 export const renderSignUp = (req, res) => res.render("sign-up.ejs");
 
+// Validate, hash password, and register user
 export const registerUser = async (req, res) => {
   try {
     const { username, email, password } = req.body;
@@ -60,6 +62,7 @@ export const registerUser = async (req, res) => {
   }
 };
 
+// Terminate user session and redirect
 export const logoutUser = (req, res, next) => {
   req.logout((err) => {
     if (err) return next(err);
@@ -67,6 +70,7 @@ export const logoutUser = (req, res, next) => {
   });
 };
 
+// Update user profile, images, and genres
 export const editProfile = async (req, res) => {
   const uid = req.user.id;
   const { displayName, username, bio, genre1, genre2 } = req.body;

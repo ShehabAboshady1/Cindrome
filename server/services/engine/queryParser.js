@@ -23,6 +23,7 @@ import {
   correctTypos,
 } from "./textHelper.js";
 
+// Handle greetings, thanks, and identity queries
 export const detectSmallTalk = (rawText) => {
   if (!rawText || typeof rawText !== "string") return null;
   const clean = rawText
@@ -72,6 +73,7 @@ export const detectSmallTalk = (rawText) => {
   return null;
 };
 
+// Ask clarification for ambiguous or vague inputs
 export const detectSmartClarification = (rawText, reviewsCount = 0) => {
   if (!rawText || typeof rawText !== "string") return null;
   const clean = rawText
@@ -107,6 +109,7 @@ export const detectSmartClarification = (rawText, reviewsCount = 0) => {
   return null;
 };
 
+// Detect conflicting genres, eras, or tones
 export const detectContradictions = ({
   rawDetectedGenres,
   excludedGenres,
@@ -275,6 +278,7 @@ export const detectContradictions = ({
   return null;
 };
 
+// Extract intent, filters, and entities from prompt
 export const parseQuery = (text, selectedType = "mixed", reviewsCount = 0) => {
   if (/[\u0600-\u06FF]/.test(text)) {
     return {
@@ -376,6 +380,7 @@ export const parseQuery = (text, selectedType = "mixed", reviewsCount = 0) => {
   const relaxRx =
     /\b(?:drop|remove|relax|ignore|forget|clear|skip|ditch|leave\s+out)\s+(?:the\s+|that\s+|those\s+|any\s+|all\s+)?([^,.;!?\n]+?)(?=\s+\b(?:and\s+(?:just|give|show|recommend|suggest|focus|find|instead)|but|instead|so|just\s+give|just\s+show)\b|[,.;!?\n]|$)/gi;
 
+  // Parse commands that drop previous filters
   const parseRelaxClause = (clause) => {
     if (!clause) return;
     if (
@@ -638,6 +643,7 @@ export const parseQuery = (text, selectedType = "mixed", reviewsCount = 0) => {
     if (!exKeywords.includes("9715")) exKeywords.push("9715");
   }
 
+  // Extract release years and decade ranges
   let minYear = null;
   let maxYear = null;
 
@@ -1205,6 +1211,7 @@ export const parseQuery = (text, selectedType = "mixed", reviewsCount = 0) => {
         genreText,
       ));
 
+  // Extract reference titles for similarity search
   const refRxs = [
     /\b(?:after|watch after|watched|finished|liked|loved|enjoyed|similar to|in the style of|vibes? of|such as|something like|anything like)\s+(?!\d{4}\b)([a-zA-Z0-9':.&!\-,]+(?:\s+[a-zA-Z0-9':.&!\-,]+){0,8}?)(?=[.;!?]|\s+(?:without|except|exclude|excluding|no|but|because|so|while|instead|and\s+(?:want|without|no|exclude|i\s+want))\b|$)/i,
     /\b(?:based on|inspired by)\s+([a-zA-Z0-9':.&!\-,]+(?:\s+[a-zA-Z0-9':.&!\-,]+){0,8}?)(?=[.;!?]|\s+(?:without|except|exclude|excluding|no|but|because|so|while|instead)\b|$)/i,

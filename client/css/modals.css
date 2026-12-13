@@ -30,6 +30,7 @@ summary,
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Log and review modal overlay */
 .log-modal-overlay {
   position: fixed;
   inset: 0;
@@ -90,6 +91,7 @@ summary,
   text-align: center;
 }
 
+/* Modal live media search bar */
 .log-global-search {
   position: relative;
   display: flex;
@@ -276,6 +278,7 @@ summary,
   display: none;
 }
 
+/* Custom season and episode dropdowns */
 .css-dropdown {
   position: relative;
   font-family: inherit;
@@ -375,6 +378,7 @@ summary,
   color: var(--text-cream);
 }
 
+/* Star rating and spoiler toolbar */
 .log-toolbar {
   display: flex;
   align-items: center;
@@ -545,6 +549,7 @@ summary,
   transform: translateY(-2px);
 }
 
+/* Create and edit list modal */
 .create-list-container {
   max-width: 480px;
 }
@@ -877,6 +882,7 @@ input:checked ~ .privacy-label {
   background: var(--maincolor);
 }
 
+/* Global search overlay and filters */
 .search-modal-overlay {
   position: fixed;
   inset: 0;
@@ -1203,6 +1209,7 @@ input:checked ~ .privacy-label {
   letter-spacing: 0.3px;
 }
 
+/* Delete action confirmation dialog */
 .confirm-modal-container {
   max-width: 340px;
   text-align: center;
