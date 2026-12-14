@@ -141,41 +141,41 @@
                                     </a>
                                     <% } %>
                             </div>
-                            //Edit and delete log triggers
-                            <div class="diary-actions-col">
+                            <%# Edit and delete log triggers %>
+                                <div class="diary-actions-col">
 
-                                <button class="diary-square-btn edit-btn" title="Edit"
-                                    data-reviewid="<%= entry.review_id %>" data-tmdbid="<%= entry.tmdb_id %>"
-                                    data-title="<%= entry.title %>"
-                                    data-type="<%= entry.is_anime ? 'ANIME' : (entry.media_type === 'movie' ? 'MOVIE' : 'TV SERIES') %>""
+                                    <button class="diary-square-btn edit-btn" title="Edit"
+                                        data-reviewid="<%= entry.review_id %>" data-tmdbid="<%= entry.tmdb_id %>"
+                                        data-title="<%= entry.title %>"
+                                        data-type="<%= entry.is_anime ? 'ANIME' : (entry.media_type === 'movie' ? 'MOVIE' : 'TV SERIES') %>""
                                     data-poster=" <%=safePoster %>" data-rating="<%= entry.rating || 0 %>"
-                                        data-liked="<%= entry.liked %>" data-rewatched="<%= entry.is_rewatch %>"
-                                                data-spoiler="<%= entry.has_spoilers %>"
-                                                    data-review="<%= entry.review_text || '' %>"
-                                                        data-season="<%= entry.season_number || '' %>"
-                                                            data-episode="<%= entry.episode_number || '' %>"
-                                                                data-date="<%= entry.watch_date || '' %>">
-                                                                    <svg viewBox="0 0 24 24" fill="none"
-                                                                        stroke="currentColor" stroke-width="2">
-                                                                        <path
-                                                                            d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7">
-                                                                        </path>
-                                                                        <path
-                                                                            d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z">
-                                                                        </path>
-                                                                    </svg>
-                                </button>
+                                            data-liked="<%= entry.liked %>" data-rewatched="<%= entry.is_rewatch %>"
+                                                    data-spoiler="<%= entry.has_spoilers %>"
+                                                        data-review="<%= entry.review_text || '' %>"
+                                                            data-season="<%= entry.season_number || '' %>"
+                                                                data-episode="<%= entry.episode_number || '' %>"
+                                                                    data-date="<%= entry.watch_date || '' %>">
+                                                                        <svg viewBox="0 0 24 24" fill="none"
+                                                                            stroke="currentColor" stroke-width="2">
+                                                                            <path
+                                                                                d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7">
+                                                                            </path>
+                                                                            <path
+                                                                                d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z">
+                                                                            </path>
+                                                                        </svg>
+                                    </button>
 
-                                <button class="diary-square-btn delete-btn" title="Delete"
-                                    data-id="<%= entry.review_id %>">
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                        <polyline points="3 6 5 6 21 6"></polyline>
-                                        <path
-                                            d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
-                                        </path>
-                                    </svg>
-                                </button>
-                            </div>
+                                    <button class="diary-square-btn delete-btn" title="Delete"
+                                        data-id="<%= entry.review_id %>">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <polyline points="3 6 5 6 21 6"></polyline>
+                                            <path
+                                                d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2">
+                                            </path>
+                                        </svg>
+                                    </button>
+                                </div>
                         </div>
                         <% }); %>
                             <% } %>

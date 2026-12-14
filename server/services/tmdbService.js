@@ -381,15 +381,19 @@ export const resolveAnchorMedia = async (
         .filter((t) => t.length > 2 && !stopWords.has(t));
 
       if (tokens.length > 0) {
-        tokens.sort((a, b) => b.length - a.length);
-        const tokenRes = await tmdbGet(
-          "https://api.themoviedb.org/3/search/multi",
-          { params: { api_key: apiKey, query: tokens[0], page: 1 } },
-        ).catch(() => ({ data: { results: [] } }));
+        const tokenReqs = tokens.slice(0, 3).map((tok) =>
+          tmdbGet("https://api.themoviedb.org/3/search/multi", {
+            params: { api_key: apiKey, query: tok, page: 1 },
+          })
+            .then((r) => r.data?.results || [])
+            .catch(() => []),
+        );
+        const tokenBatches = await Promise.all(tokenReqs);
+        const combinedResults = tokenBatches.flat();
 
         top = selectBestAnchorMatch(
-          tokenRes.data?.results || [],
-          tokens[0],
+          combinedResults,
+          queryTitle,
           Boolean(meta),
           cleanPrompt,
         );

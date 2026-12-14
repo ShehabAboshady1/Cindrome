@@ -309,67 +309,68 @@
                                             <% } %>
                         </div>
                     </div>
-                    //Similar recommended titles carousel
-                    <% if (media.recommendations && media.recommendations.length> 0) { %>
 
-                        <div class="detail-section details-panel" id="sec-more-like-this">
-                            <section class="carousel-section">
-                                <div class="carousel-header">
-                                    <h2 class="carousel-title" style="color: var(--accent-teal, #00b4d8);">
-                                        If You Liked <%= media.title %>
-                                    </h2>
-                                    <div class="carousel-controls">
-                                        <button class="carousel-btn" aria-label="Previous">&#10094;</button>
-                                        <button class="carousel-btn" aria-label="Next">&#10095;</button>
+                    <%# Similar recommended titles carousel %>
+                        <% if (media.recommendations && media.recommendations.length> 0) { %>
+
+                            <div class="detail-section details-panel" id="sec-more-like-this">
+                                <section class="carousel-section">
+                                    <div class="carousel-header">
+                                        <h2 class="carousel-title" style="color: var(--accent-teal, #00b4d8);">
+                                            If You Liked <%= media.title %>
+                                        </h2>
+                                        <div class="carousel-controls">
+                                            <button class="carousel-btn" aria-label="Previous">&#10094;</button>
+                                            <button class="carousel-btn" aria-label="Next">&#10095;</button>
+                                        </div>
                                     </div>
-                                </div>
-                                <div class="carousel-track">
-                                    <% media.recommendations.forEach(rec=> { %>
-                                        <div class="content-card">
-                                            <img src="<%= rec.poster %>" alt="<%= rec.title %>" class="card-poster">
-                                            <div class="card-overlay">
-                                                <div class="card-top-row">
-                                                    <span class="type-badge">
-                                                        <%= rec.type %>
-                                                    </span>
-                                                    <div class="rating-box">
-                                                        <span class="rating-label">TMDB</span>
-                                                        <span class="rating-score">⭐ <%= rec.score %></span>
-                                                    </div>
-                                                </div>
-                                                <div class="card-bottom-content">
-                                                    <div class="title-row">
-                                                        <h3 class="card-title" title="<%= rec.title %>">
-                                                            <%= rec.title %>
-                                                        </h3>
-                                                        <span class="age-badge">
-                                                            <%= rec.ageBadge %>
+                                    <div class="carousel-track">
+                                        <% media.recommendations.forEach(rec=> { %>
+                                            <div class="content-card">
+                                                <img src="<%= rec.poster %>" alt="<%= rec.title %>" class="card-poster">
+                                                <div class="card-overlay">
+                                                    <div class="card-top-row">
+                                                        <span class="type-badge">
+                                                            <%= rec.type %>
                                                         </span>
+                                                        <div class="rating-box">
+                                                            <span class="rating-label">TMDB</span>
+                                                            <span class="rating-score">⭐ <%= rec.score %></span>
+                                                        </div>
                                                     </div>
-                                                    <div class="meta-row">
-                                                        <span>
-                                                            <%= rec.subtitle %>
-                                                        </span>
-                                                    </div>
-                                                    <div class="card-actions">
-                                                        <a href="/details?id=<%= rec.id %>&type=<%= rec.mediaType %>"
-                                                            class="btn-details">Details</a>
-                                                        <button
-                                                            class="btn-watchlist <%= locals.watchlistMap && locals.watchlistMap.includes(rec.id.toString()) ? 'added' : '' %>"
-                                                            title="<%= locals.watchlistMap && locals.watchlistMap.includes(rec.id.toString()) ? 'Remove from Watchlist' : 'Toggle Watchlist' %>"
-                                                            onclick="toggleWatchlist(this, <%= rec.id %>, '<%= rec.mediaType %>')">
-                                                            <span class="icon-plus">+</span>
-                                                            <span class="icon-minus">-</span>
-                                                        </button>
+                                                    <div class="card-bottom-content">
+                                                        <div class="title-row">
+                                                            <h3 class="card-title" title="<%= rec.title %>">
+                                                                <%= rec.title %>
+                                                            </h3>
+                                                            <span class="age-badge">
+                                                                <%= rec.ageBadge %>
+                                                            </span>
+                                                        </div>
+                                                        <div class="meta-row">
+                                                            <span>
+                                                                <%= rec.subtitle %>
+                                                            </span>
+                                                        </div>
+                                                        <div class="card-actions">
+                                                            <a href="/details?id=<%= rec.id %>&type=<%= rec.mediaType %>"
+                                                                class="btn-details">Details</a>
+                                                            <button
+                                                                class="btn-watchlist <%= locals.watchlistMap && locals.watchlistMap.includes(rec.id.toString()) ? 'added' : '' %>"
+                                                                title="<%= locals.watchlistMap && locals.watchlistMap.includes(rec.id.toString()) ? 'Remove from Watchlist' : 'Toggle Watchlist' %>"
+                                                                onclick="toggleWatchlist(this, <%= rec.id %>, '<%= rec.mediaType %>')">
+                                                                <span class="icon-plus">+</span>
+                                                                <span class="icon-minus">-</span>
+                                                            </button>
+                                                        </div>
                                                     </div>
                                                 </div>
                                             </div>
-                                        </div>
-                                        <% }); %>
-                                </div>
-                            </section>
-                        </div>
-                        <% } %>
+                                            <% }); %>
+                                    </div>
+                                </section>
+                            </div>
+                            <% } %>
         </section>
     </main>
 

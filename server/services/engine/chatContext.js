@@ -499,13 +499,27 @@ export const mergeContext = (
   } else if (
     (!intent.extractedReferenceTitles ||
       intent.extractedReferenceTitles.length === 0) &&
-    cumIntent.extractedReferenceTitles &&
-    cumIntent.extractedReferenceTitles.length > 0
+    prevTexts.length > 0
   ) {
-    intent.extractedReferenceTitles = cumIntent.extractedReferenceTitles;
-    intent.anchorTitles = [...cumIntent.extractedReferenceTitles];
-    intent.extractedReferenceTitle =
-      cumIntent.extractedReferenceTitles[0] || null;
+    const uniqueRefs = [];
+    const seenRefs = new Set();
+    for (const prevText of prevTexts) {
+      const prevParsed = parseQuery(normalizePromptSpelling(prevText), focus);
+      for (const t of prevParsed.extractedReferenceTitles || []) {
+        const key = String(t || "")
+          .trim()
+          .toLowerCase();
+        if (key && !seenRefs.has(key)) {
+          seenRefs.add(key);
+          uniqueRefs.push(t.trim());
+        }
+      }
+    }
+    if (uniqueRefs.length > 0) {
+      intent.extractedReferenceTitles = uniqueRefs;
+      intent.anchorTitles = [...uniqueRefs];
+      intent.extractedReferenceTitle = uniqueRefs[0] || null;
+    }
   }
 
   const hasPre1970 = Boolean(

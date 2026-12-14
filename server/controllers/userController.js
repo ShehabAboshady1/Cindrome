@@ -418,11 +418,13 @@ export const renderProfile = async (req, res, next) => {
             estEps = Math.min(curEp, totalEps);
           }
           estEps = Math.round(estEps);
-          progressPercentage = Math.min(
-            100,
-            Math.round((estEps / totalEps) * 100),
+          progressPercentage = Math.max(
+            5,
+            Math.min(100, Math.round((estEps / totalEps) * 100)),
           );
           if (item.is_anime) progressText = `Episode ${estEps} of ${totalEps}`;
+        } else if (curEp > 0) {
+          progressPercentage = Math.min(95, curSeason * 12 + curEp * 2);
         }
         return { ...item, progressPercentage, progressText };
       })

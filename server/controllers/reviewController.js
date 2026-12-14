@@ -150,7 +150,12 @@ export const logReview = async (req, res) => {
     } catch (err) {}
 
     await db.query(
-      `INSERT INTO media_cache (tmdb_id, media_type, title, poster_path, run_time, total_episodes, total_seasons) VALUES ($1, $2, $3, $4, $5, $6, $7) ON CONFLICT (tmdb_id, media_type) DO UPDATE SET run_time = EXCLUDED.run_time WHERE media_cache.run_time IS NULL`,
+      `INSERT INTO media_cache (tmdb_id, media_type, title, poster_path, run_time, total_episodes, total_seasons)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
+       ON CONFLICT (tmdb_id, media_type) DO UPDATE SET
+         run_time = COALESCE(EXCLUDED.run_time, media_cache.run_time),
+         total_episodes = COALESCE(EXCLUDED.total_episodes, media_cache.total_episodes),
+         total_seasons = COALESCE(EXCLUDED.total_seasons, media_cache.total_seasons)`,
       [tmdb_id, media_type, title, poster, runtime, episodes, seasons],
     );
 

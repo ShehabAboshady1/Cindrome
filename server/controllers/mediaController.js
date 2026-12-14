@@ -752,7 +752,12 @@ async function searchPrefixItems(rawQuery, apiKey) {
     requests.push(
       axios
         .get("https://api.themoviedb.org/3/search/movie", {
-          params: { api_key: apiKey, query: qVar, page: 1 },
+          params: {
+            api_key: apiKey,
+            query: qVar,
+            include_adult: false,
+            page: 1,
+          },
         })
         .then((r) =>
           (r.data?.results || []).map((it) => ({ ...it, media_type: "movie" })),
@@ -762,7 +767,12 @@ async function searchPrefixItems(rawQuery, apiKey) {
     requests.push(
       axios
         .get("https://api.themoviedb.org/3/search/tv", {
-          params: { api_key: apiKey, query: qVar, page: 1 },
+          params: {
+            api_key: apiKey,
+            query: qVar,
+            include_adult: false,
+            page: 1,
+          },
         })
         .then((r) =>
           (r.data?.results || []).map((it) => ({ ...it, media_type: "tv" })),
@@ -776,7 +786,12 @@ async function searchPrefixItems(rawQuery, apiKey) {
       requests.push(
         axios
           .get("https://api.themoviedb.org/3/discover/movie", {
-            params: { api_key: apiKey, sort_by: "vote_count.desc", page: p },
+            params: {
+              api_key: apiKey,
+              include_adult: false,
+              sort_by: "vote_count.desc",
+              page: p,
+            },
           })
           .then((r) =>
             (r.data?.results || []).map((it) => ({
@@ -789,7 +804,12 @@ async function searchPrefixItems(rawQuery, apiKey) {
       requests.push(
         axios
           .get("https://api.themoviedb.org/3/discover/tv", {
-            params: { api_key: apiKey, sort_by: "vote_count.desc", page: p },
+            params: {
+              api_key: apiKey,
+              include_adult: false,
+              sort_by: "vote_count.desc",
+              page: p,
+            },
           })
           .then((r) =>
             (r.data?.results || []).map((it) => ({ ...it, media_type: "tv" })),
@@ -802,7 +822,7 @@ async function searchPrefixItems(rawQuery, apiKey) {
   const [dbRes, ...batches] = await Promise.all([
     db
       .query(
-        `SELECT tmdb_id, media_type, title, poster_path, vote_average, release_year
+        `SELECT tmdb_id, media_type, title, poster_path, rating AS vote_average
          FROM media_cache
          WHERE title ILIKE $1
          LIMIT 50`,
@@ -815,14 +835,30 @@ async function searchPrefixItems(rawQuery, apiKey) {
   const seen = new Set();
   const matched = [];
 
+  // Inherit matching candidates from shorter cached prefix (e.g., 3-letter cache)
+  if (clean.length > 3) {
+    const baseCached = prefixCache.get(clean.slice(0, 3));
+    if (baseCached && Date.now() - baseCached.ts < PREFIX_TTL) {
+      for (const item of baseCached.results) {
+        const key = `${item.media_type}-${item.id}`;
+        const title = (item.title || item.name || "").trim().toLowerCase();
+        if (!seen.has(key) && title.startsWith(clean)) {
+          seen.add(key);
+          matched.push(item);
+        }
+      }
+    }
+  }
+
   for (const batch of batches) {
     for (const item of batch) {
+      if (item.adult) continue;
       const key = `${item.media_type}-${item.id}`;
       if (seen.has(key)) continue;
 
       const title = (item.title || item.name || "").trim().toLowerCase();
       if (!title.startsWith(clean)) continue;
-      if (!item.poster_path && (item.vote_count || 0) < 5) continue;
+      if (!item.poster_path && (item.vote_count || 0) < 10) continue;
 
       seen.add(key);
       matched.push(item);
@@ -847,14 +883,6 @@ async function searchPrefixItems(rawQuery, apiKey) {
       vote_average: row.vote_average ? parseFloat(row.vote_average) : 0,
       vote_count: 50,
       popularity: 20,
-      release_date:
-        mType === "movie" && row.release_year
-          ? `${row.release_year}-01-01`
-          : undefined,
-      first_air_date:
-        mType === "tv" && row.release_year
-          ? `${row.release_year}-01-01`
-          : undefined,
       genre_ids: [],
       original_language: row.media_type === "anime" ? "ja" : "en",
     });
@@ -862,9 +890,9 @@ async function searchPrefixItems(rawQuery, apiKey) {
 
   matched.sort((a, b) => {
     const scoreA =
-      (a.popularity || 0) * 0.4 + Math.log10((a.vote_count || 0) + 1) * 40;
+      (a.popularity || 0) * 0.6 + Math.log10((a.vote_count || 0) + 1) * 35;
     const scoreB =
-      (b.popularity || 0) * 0.4 + Math.log10((b.vote_count || 0) + 1) * 40;
+      (b.popularity || 0) * 0.6 + Math.log10((b.vote_count || 0) + 1) * 35;
     return scoreB - scoreA;
   });
 

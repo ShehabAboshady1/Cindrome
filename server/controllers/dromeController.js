@@ -461,6 +461,21 @@ export const processChat = async (req, res) => {
       !hasSimKeyword &&
       rawPrompt.split(/\s+/).filter(Boolean).length <= 6;
 
+    // Fallback: extract raw title after "like / similar to" if not in local dictionary
+    if (refTitles.length === 0 && hasSimKeyword) {
+      const simMatch = rawPrompt.match(
+        /\b(?:like|similar\s+to|such\s+as)\s+["']?([a-z0-9\s:'\-]+?)["']?(?=\s+\b(?:with|without|from|in|after|before|rated|but|and)\b|[?.!,]|$)/i,
+      );
+      if (simMatch && simMatch[1]) {
+        const candidateTitle = simMatch[1].trim();
+        if (
+          candidateTitle.length >= 2 &&
+          !GENRE_STOPWORDS.has(candidateTitle.toLowerCase())
+        ) {
+          refTitles.push(candidateTitle);
+        }
+      }
+    }
     // Resolve reference titles into TMDB media objects
     const resolvedRaw = await Promise.all(
       refTitles.map((t) => resolveAnchorMedia(t, intent, cleanPrompt, apiKey)),
@@ -505,9 +520,19 @@ export const processChat = async (req, res) => {
       }
     });
 
-    const anchorNames = anchors.map((a) => a.title);
+    const uniqueAnchors = [];
+    const seenAnchorTitles = new Set();
+    for (const a of anchors) {
+      const key = (a.title || "").trim().toLowerCase();
+      if (key && !seenAnchorTitles.has(key)) {
+        seenAnchorTitles.add(key);
+        uniqueAnchors.push(a);
+      }
+    }
+    const anchorNames = uniqueAnchors.map((a) => a.title);
     const primaryAnchor = anchorNames[0] || null;
-    const anchorMedia = anchors.find((a) => a.media !== null)?.media || null;
+    const anchorMedia =
+      uniqueAnchors.find((a) => a.media !== null)?.media || null;
 
     intent.extractedReferenceTitles = anchorNames;
     intent.anchorTitles = anchorNames;
@@ -734,6 +759,7 @@ export const processChat = async (req, res) => {
         }
       }
     }
+    topPicks = topPicks.slice(0, 4);
 
     topPicks = topPicks.map((item) =>
       item.raw_vote_average !== undefined
